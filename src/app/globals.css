@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --paper: #faf8f4;
+    --ink: #1a1a18;
+  }
+
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    @apply bg-paper text-ink font-serif antialiased;
+  }
+
+  ::selection {
+    background: rgba(37, 99, 235, 0.18);
+  }
+}
+
+@layer components {
+  /* The main reading column: comfortable measure, generous leading. */
+  .reading {
+    @apply mx-auto max-w-prose;
+  }
+
+  /* Charts may run wider than the prose column. */
+  .chart-wrap {
+    @apply mx-auto max-w-chart;
+  }
+
+  /* Inline footnote reference, e.g. <sup class="footnote-ref">1</sup>. */
+  .footnote-ref {
+    @apply font-sans text-xs align-super;
+  }
+
+  /* Tabular figures for metric tables and axis labels. */
+  .tabnum {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Hairline rule used to separate sections. */
+  .rule {
+    @apply border-t border-rule;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  .reading,
+  .chart-wrap {
+    max-width: none;
+  }
+}
