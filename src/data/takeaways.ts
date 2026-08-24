@@ -14,9 +14,9 @@ export const takeaways: Takeaway[] = [
   {
     id: "t2",
     n: 2,
-    title: "Capex grew 4.5× while revenue grew 3.5×",
+    title: "Capex grew 3.7× while revenue grew 3.8× — the scissors are the gap, not the growth",
     confidence: "high",
-    body: "Over three years, AI capex went from $0.78T to a $2.9T peak run-rate while AI revenue went from $0.09T to $0.34T. The gap — the scissors — is the single number that tells you where the unwind will start.",
+    body: "Over three years, AI capex went from $0.78T to a $2.9T peak run-rate, while AI revenue went from $0.09T to $0.34T. Both grew about 4×, but because spending started from a base about 9× larger, the absolute gap — the scissors — widened from $0.69T to $2.56T a year. That gap is the single number that tells you where the unwind will start.",
     cite: ["S1", "S3"],
   },
   {
@@ -54,9 +54,9 @@ export const takeaways: Takeaway[] = [
   {
     id: "t7",
     n: 7,
-    title: "The branch was already visible in August 2026",
+    title: "The branch was visible in the data from summer 2026",
     confidence: "medium",
-    body: "The three branch indicators — IG spread, REIT index, GPU spot — all turned at the same time, eight months before either ending played out. A scenario is only useful if its branch is visible from the data; this one is.",
+    body: "Only one of the three branch indicators actually turned: the REIT index, which peaked at 122 in April 2026 and fell in every quarter after. The IG spread and the GPU spot price had been worsening and sliding for two years; what changed in the second half of 2026 was pace — between the April and October 2026 prints the spread went from 280 to 560 bps, the spot from $2.20 to $1.25, and the index from 122 to 78, and the slide continued through the branch. A scenario is only useful if its branch is visible from the data; this one is.",
     cite: ["S4", "S5"],
   },
   {

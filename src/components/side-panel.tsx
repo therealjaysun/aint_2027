@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import type { Metric, MetricTone, PeriodKey } from "@/types";
 import { useActiveSection } from "@/lib/useActiveSection";
 import { cn } from "@/lib/utils";
@@ -44,7 +45,9 @@ interface SectionRef {
  * Renders only on large screens; the layout wrapper decides placement.
  *
  * Pass `metrics` for a fixed set, or `periodMetrics` to swap the cards as the
- * reader scrolls through the scenario's periods.
+ * reader scrolls through the scenario's periods. Sections without a period
+ * (foreword, questions, takeaways, footnotes) keep the last period seen; the
+ * card is hidden until the reader reaches the first dated section.
  */
 export default function SidePanel({
   sections,
@@ -58,10 +61,14 @@ export default function SidePanel({
   const active = useActiveSection(sections.map((s) => s.id));
   const activeSection = sections.find((s) => s.id === active);
   const activePeriod = activeSection?.period;
+  const [lastPeriod, setLastPeriod] = useState<PeriodKey | undefined>(undefined);
+  useEffect(() => {
+    if (activePeriod) setLastPeriod(activePeriod);
+  }, [activePeriod]);
+  const shownPeriod = activePeriod ?? lastPeriod;
 
-  const shown = metrics
-    ?? (periodMetrics && activePeriod ? periodMetrics[activePeriod] : undefined)
-    ?? (periodMetrics ? periodMetrics["late-2026"] : undefined);
+  const shown =
+    metrics ?? (periodMetrics && shownPeriod ? periodMetrics[shownPeriod] : undefined);
   const lead = shown?.[0];
 
   return (
@@ -100,7 +107,7 @@ export default function SidePanel({
         {shown && (
           <div className="mt-6 border-t border-rule pt-4">
             <p className="font-sans text-xs font-semibold uppercase tracking-wide text-muted">
-              Key numbers{activePeriod ? ` — ${activePeriod}` : ""}
+              Key numbers{shownPeriod ? ` — ${shownPeriod}` : ""}
             </p>
             <ul className="mt-2 space-y-2">
               {shown.map((m) => (

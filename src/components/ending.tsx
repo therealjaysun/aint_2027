@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Ending as EndingType, EndingComparison } from "@/types";
 import Callout from "./callout";
 
@@ -53,6 +54,14 @@ export default function Ending({ ending }: { ending: EndingType }) {
           ))}
         </ul>
       )}
+      <p className="border-t border-rule p-6">
+        <Link
+          href="#branch"
+          className="font-sans text-small font-semibold text-blue hover:underline"
+        >
+          ← Back to the branch, April 2027
+        </Link>
+      </p>
     </section>
   );
 }

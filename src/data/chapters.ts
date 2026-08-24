@@ -27,7 +27,7 @@ export const chapters: Chapter[] = [
           id: "fig-c1",
           chart: "computeDots",
           title: "The frontier: training compute by model",
-          note: "Dot size = share of 2025–26 frontier training compute. Log scale.",
+          note: "Dot size = share of total 2025–26 frontier training compute; the rest was other frontier runs. Log scale.",
           sources: ["S1"],
         },
       },
@@ -91,7 +91,7 @@ export const chapters: Chapter[] = [
     id: "c3",
     number: 3,
     title: "The Revenue Question",
-    subtitle: "Spending grew 4.5×; the question was never whether revenue would grow, but how much of it was real.",
+    subtitle: "Both curves were climbing; the question was never whether revenue would grow, but how much of it was real.",
     asOf: "Early 2026",
     blocks: [
       {
@@ -137,7 +137,7 @@ export const chapters: Chapter[] = [
       },
       {
         kind: "prose",
-        text: "What made it a bubble was not the level of the multiple but its decoupling from the one number that had been honest all along: the scissors. Capex was compounding at 40% or more; revenue at roughly half that. Both curves looked fine on their own. The gap between them was the story.",
+        text: "What made it a bubble was not the level of the multiple but its decoupling from the one number that had been honest all along: the scissors. Both curves were compounding at 90% or more a year and looked fine on their own. The gap between them — nearly four times what it had been at the start of 2024 — was the story.",
       },
       {
         kind: "chart",
@@ -224,7 +224,18 @@ export const chapters: Chapter[] = [
       },
       {
         kind: "prose",
-        text: "The sequence was mechanical. EV/revenue rolled over from 95× in August; the non-recourse facilities stopped rolling over behind it; and the two indicators that had been tracking the build all along — the IG spread on the infrastructure names and the spot price of the compute itself — turned at the same time, eight months before either ending played out.",
+        text: "The sequence was mechanical. EV/revenue rolled over from 95× in August; the non-recourse facilities stopped rolling over behind it; and the two indicators that had been tracking the build all along — the IG spread on the infrastructure names and the spot price of the compute itself — steepened at the same time, eight months before either ending played out.",
+      },
+      {
+        kind: "chart",
+        chart: {
+          id: "fig-c6-scissors",
+          chart: "capexScissors",
+          title: "The scissors, full series",
+          note: "Capex vs revenue, 2024 → the branch. The gap the multiple could no longer carry.",
+          variant: "full",
+          sources: ["S1", "S2"],
+        },
       },
       {
         kind: "chart",
@@ -232,7 +243,7 @@ export const chapters: Chapter[] = [
           id: "fig-c8-full",
           chart: "crashIndicators",
           title: "The three branch indicators",
-          note: "Through the branch, April 2027. All three turn in the same eight months.",
+          note: "Through the branch, April 2027. Only the REIT index turned; the spread and the spot price steepened.",
           variant: "full",
           sources: ["S4", "S5"],
         },
@@ -256,7 +267,7 @@ export const chapters: Chapter[] = [
         kind: "callout",
         tone: "warning",
         label: "The branch is visible",
-        text: "These three indicators — IG spread, REIT index, GPU spot — are the checklist. When they turn together, you already know which ending is happening. The only thing left to decide is how fast to act.",
+        text: "These three indicators — IG spread, REIT index, GPU spot — are the checklist. Once the index falls, the spread widens, and the spot price slides in the same quarter, you already know which ending is happening. The only thing left to decide is how fast to act.",
       },
     ],
     next: { label: "The branch, April 2027", href: "#branch" },

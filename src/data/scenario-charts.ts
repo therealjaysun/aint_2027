@@ -30,7 +30,7 @@ export const quarters13 = [
 ] as const;
 
 // C1 — frontier training compute, log scale (dot grid; dot size = share of
-// 2025–26 frontier training compute).
+// total 2025–26 frontier training compute; remainder: other frontier runs).
 export const computeDots: ScenarioChart & {
   points: { model: string; log: number; share: number; year: number }[];
 } = {
@@ -39,9 +39,9 @@ export const computeDots: ScenarioChart & {
   unit: "FLOP (log scale)",
   sources: ["S1"],
   points: [
-    { model: "Lattice-3", log: 28.08, share: 34, year: 2025 },
-    { model: "Lattice-4", log: 28.54, share: 41, year: 2025 },
-    { model: "Atlas-1", log: 30.32, share: 58, year: 2026 },
+    { model: "Lattice-3", log: 28.08, share: 25, year: 2025 },
+    { model: "Lattice-4", log: 28.54, share: 30, year: 2025 },
+    { model: "Atlas-1", log: 30.32, share: 43, year: 2026 },
   ],
 };
 
