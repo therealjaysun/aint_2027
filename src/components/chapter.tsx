@@ -1,8 +1,12 @@
 import Link from "next/link";
 import type { Block, Chapter } from "@/types";
+import { periodMetrics } from "@/data/metrics";
 import Callout from "./callout";
+import ChartFrame from "./chart-frame";
 import FigureChart from "./figure-chart";
 import { FootnoteRef } from "./footnote";
+import ScenarioChart from "./charts/scenario-chart";
+import StatCards from "./stat-cards";
 
 function Cites({ cite }: { cite?: string[] }) {
   if (!cite || cite.length === 0) return null;
@@ -80,6 +84,29 @@ function BlockView({ block }: { block: Block }) {
       return block.figure ? <FigureChart spec={block.figure} /> : null;
     case "table":
       return block.table ? <TableBlock table={block.table} /> : null;
+    case "chart":
+      return block.chart ? (
+        <ChartFrame
+          title={block.chart.title}
+          note={block.chart.note}
+          source={
+            block.chart.sources && block.chart.sources.length > 0
+              ? block.chart.sources.join(" · ")
+              : undefined
+          }
+        >
+          <ScenarioChart spec={block.chart} />
+        </ChartFrame>
+      ) : null;
+    case "stats":
+      return (
+        <div className="my-8">
+          {block.label ? (
+            <h3 className="mb-3 font-serif text-h3 font-semibold text-ink/80">{block.label}</h3>
+          ) : null}
+          <StatCards metrics={periodMetrics[block.period ?? "late-2026"]} />
+        </div>
+      );
     default:
       return null;
   }
