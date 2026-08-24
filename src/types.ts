@@ -65,7 +65,44 @@ export interface TimelineChapter {
 }
 
 // ---------- Main scenario chapters ----------
-export type BlockKind = "prose" | "callout" | "figure" | "quote" | "table";
+export type BlockKind =
+  | "prose"
+  | "callout"
+  | "figure"
+  | "quote"
+  | "table"
+  | "chart"
+  | "stats";
+
+/** Coarse periods the scenario's stat cards switch between. */
+export type PeriodKey =
+  | "2024"
+  | "mid-2025"
+  | "late-2025"
+  | "early-2026"
+  | "mid-2026"
+  | "late-2026"
+  | "apr-2027";
+
+/** Identifiers for the flagship scenario charts (C1–C8 in the master plan). */
+export type ScenarioChartId =
+  | "computeDots"
+  | "chinaCompute"
+  | "computeAllocation"
+  | "timeHorizon"
+  | "scenarioProb"
+  | "capexScissors"
+  | "bubble"
+  | "crashIndicators";
+
+export interface ScenarioChartSpec {
+  id: string;
+  chart: ScenarioChartId;
+  title: string;
+  note?: string;
+  variant?: "intro" | "full";
+  sources?: string[];
+}
 
 export interface FigureSpec {
   id: string;
@@ -89,6 +126,10 @@ export interface Block {
   tone?: "info" | "warning" | "success" | "danger";
   figure?: FigureSpec;
   table?: TableSpec;
+  /** Present when `kind: "chart"` — a flagship scenario chart (C1–C8). */
+  chart?: ScenarioChartSpec;
+  /** Present when `kind: "stats"` — which period's stat cards to render. */
+  period?: PeriodKey;
   cite?: string[];
 }
 
@@ -112,10 +153,18 @@ export interface EndingBranch {
 export interface Ending {
   id: "A" | "B";
   name: string;
-  color: string; // hex
   tagline: string;
   summary: string;
-  branches: EndingBranch[];
+  color: string;
+  /** Sectioned body rendered between the summary and the branch bullets. */
+  sections?: { heading: string; text: string }[];
+  /** Closing note, rendered as a callout in the ending's tone. */
+  callout?: {
+    tone: "info" | "warning" | "success" | "danger";
+    label: string;
+    text: string;
+  };
+  branches: { label: string; detail?: string }[];
 }
 
 export interface EndingComparison {

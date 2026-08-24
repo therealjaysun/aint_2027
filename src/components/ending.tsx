@@ -1,4 +1,5 @@
 import type { Ending as EndingType, EndingComparison } from "@/types";
+import Callout from "./callout";
 
 /** One of the two branch endings (F11). */
 export default function Ending({ ending }: { ending: EndingType }) {
@@ -19,6 +20,25 @@ export default function Ending({ ending }: { ending: EndingType }) {
         <p className="mt-1 font-serif text-body italic text-ink/75">{ending.tagline}</p>
         <p className="mt-4 font-serif text-body leading-7 text-ink/85">{ending.summary}</p>
       </header>
+      {ending.sections && ending.sections.length > 0 && (
+        <div className="border-t border-rule p-6">
+          <div className="space-y-5">
+            {ending.sections.map((s) => (
+              <div key={s.heading}>
+                <h4 className="font-serif text-body font-semibold text-ink/90">{s.heading}</h4>
+                <p className="mt-1 font-serif text-body leading-7 text-ink/85">{s.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+      {ending.callout && (
+        <div className="border-t border-rule p-6">
+          <Callout tone={ending.callout.tone} label={ending.callout.label}>
+            {ending.callout.text}
+          </Callout>
+        </div>
+      )}
       {ending.branches.length > 0 && (
         <ul className="space-y-3 border-t border-rule p-6">
           {ending.branches.map((b) => (
